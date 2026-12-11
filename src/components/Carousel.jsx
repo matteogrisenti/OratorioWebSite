@@ -24,24 +24,40 @@ const Carousel = ({ images, height = '400px' }) => {
             <div
                 className="carousel-slide"
                 style={{ backgroundImage: `url(${images[currentIndex]})` }}
-            ></div>
+                role="img"
+                aria-label={`Immagine ${currentIndex + 1} di ${images.length}`}
+            />
 
             {images.length > 1 && (
                 <>
-                    <button className="carousel-arrow left" onClick={prevSlide}>
-                        <ChevronLeft size={32} />
+                    <button
+                        type="button"
+                        className="carousel-arrow left"
+                        onClick={prevSlide}
+                        aria-label="Immagine precedente"
+                    >
+                        <ChevronLeft size={20} strokeWidth={1.75} />
                     </button>
-                    <button className="carousel-arrow right" onClick={nextSlide}>
-                        <ChevronRight size={32} />
+                    <button
+                        type="button"
+                        className="carousel-arrow right"
+                        onClick={nextSlide}
+                        aria-label="Immagine successiva"
+                    >
+                        <ChevronRight size={20} strokeWidth={1.75} />
                     </button>
 
-                    <div className="carousel-dots">
+                    <div className="carousel-dots" role="tablist" aria-label="Seleziona immagine">
                         {images.map((_, index) => (
-                            <div
+                            <button
                                 key={index}
+                                type="button"
+                                role="tab"
+                                aria-selected={index === currentIndex}
+                                aria-label={`Mostra immagine ${index + 1}`}
                                 className={`carousel-dot ${index === currentIndex ? 'active' : ''}`}
                                 onClick={() => setCurrentIndex(index)}
-                            ></div>
+                            />
                         ))}
                     </div>
                 </>

@@ -1,24 +1,23 @@
 import React from 'react'
-import { FileSpreadsheet } from 'lucide-react'
+import { FileSpreadsheet, Clock, ArrowUpRight } from 'lucide-react'
 import '../PageLayout.css'
 import './Surveillance.css'
 
 const Surveillance = () => {
     return (
-        <div className="surveillance-page">
-            <div className="page-hero" style={{ '--page-color': 'var(--surveillance)' }}>
-                <div className="container">
-                    <h1 className="section-title">SORVEGLIANZA</h1>
-                    <p className="intro-text">
+        <div className="editorial-page surveillance-page">
+            <header className="page-header">
+                <div className="container page-header-grid">
+                    <h1 className="page-title">Sorveglianza</h1>
+                    <p className="page-intro">
                         Ogni sabato sera dalle 20:00, l'oratorio è aperto per offrire ai ragazzi
                         un luogo sicuro dove incontrarsi e trascorrere del tempo insieme.
                     </p>
                 </div>
-            </div>
+            </header>
 
             <div className="container">
-
-                {/* Banner stagionale 
+                {/* Banner stagionale
                 <div className="seasonal-banner">
                     <div className="seasonal-banner-ribbon"></div>
                     <div className="seasonal-banner-content">
@@ -33,33 +32,39 @@ const Surveillance = () => {
                 </div>
                 */}
 
-                <div className="surveillance-content">
-                    <div className="text-block">
-                        <p>
+                <div className="asymmetric-split surveillance-layout">
+                    <aside className="surveillance-schedule">
+                        <div className="schedule-badge">
+                            <Clock size={18} strokeWidth={1.75} />
+                            <span>Ogni sabato sera dalle 20:00</span>
+                        </div>
+                        <p className="surveillance-lead">
                             Per rendere possibile questa iniziativa, abbiamo bisogno della collaborazione di tutti.
                             Ogni sera è fondamentale la presenza di alcuni adulti per sorvegliare i ragazzi
                             e garantire che il tutto si svolga in modo sereno.
                         </p>
-                    </div>
+                    </aside>
 
-                    <div className="action-block">
-                        <div className="action-text">
-                            <p>
-                                Se vuoi contribuire, puoi dare la tua disponibilità inserendo il tuo nome
-                                nel file Excel qui accanto, nella data che preferisci.
-                            </p>
+                    <section className="surveillance-action-card" aria-label="Inserisci la tua disponibilità">
+                        <h2>Dai la tua disponibilità</h2>
+                        <p>
+                            Se vuoi contribuire, puoi dare la tua disponibilità inserendo il tuo nome
+                            nel file Excel qui accanto, nella data che preferisci.
+                        </p>
+
+                        <div className="surveillance-cta-row">
+                            <a
+                                href="https://docs.google.com/spreadsheets/d/1xKQTywQhrAxngvzIMIG4ZX63u0FfPzl1yJtu6mVlxDM/edit?usp=sharing"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="btn-editorial btn-editorial-accent"
+                            >
+                                <FileSpreadsheet size={18} strokeWidth={1.75} />
+                                <span>Sorveglianza</span>
+                                <ArrowUpRight size={16} strokeWidth={1.75} />
+                            </a>
                         </div>
-
-                        <a
-                            href="https://docs.google.com/spreadsheets/d/1xKQTywQhrAxngvzIMIG4ZX63u0FfPzl1yJtu6mVlxDM/edit?usp=sharing"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="btn btn-surveillance-large"
-                        >
-                            <FileSpreadsheet size={24} />
-                            Sorveglianza
-                        </a>
-                    </div>
+                    </section>
                 </div>
             </div>
         </div>

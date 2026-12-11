@@ -1,165 +1,194 @@
 .navbar {
-    background-color: var(--surface);
-    box-shadow: var(--shadow);
-    height: 80px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 1rem;
-    position: sticky;
+    position: fixed;
     top: 0;
-    z-index: 999;
+    left: 0;
+    right: 0;
+    height: 76px;
+    z-index: 120;
+    display: flex;
+    align-items: center;
+    transition:
+        background-color 0.4s var(--ease-editorial),
+        border-color 0.4s var(--ease-editorial),
+        color 0.4s var(--ease-editorial),
+        backdrop-filter 0.4s var(--ease-editorial);
+}
+
+.navbar-overlay {
+    background-color: rgba(24, 24, 22, 0.24);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(250, 247, 242, 0.16);
+    color: #FAF7F2;
+}
+
+.navbar-solid {
+    background-color: color-mix(in srgb, var(--page-bg) 88%, transparent);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border-subtle);
+    color: var(--text-primary);
 }
 
 .navbar-container {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
     width: 100%;
-    height: 80px;
-    max-width: 100%;
-    padding: 0 2rem;
-    /* Reduced padding to push content to edges */
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 0 clamp(1.25rem, 4vw, 3rem);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
 }
 
 .navbar-logo {
-    color: var(--text-main);
-    justify-self: start;
-    cursor: pointer;
-    text-decoration: none;
-    font-size: 1.5rem;
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    font-weight: bold;
-    gap: 10px;
+    gap: 0.75rem;
+    flex-shrink: 0;
+}
+
+.logo-badge {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3px;
+    background-color: rgba(250, 247, 242, 0.92);
+    border: 1px solid rgba(28, 28, 26, 0.1);
+    transition: transform 0.35s var(--ease-editorial);
+}
+
+.navbar-logo:hover .logo-badge {
+    transform: scale(1.04);
 }
 
 .logo-img {
-    height: 50px;
-    width: auto;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.logo-title {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
 }
 
 .nav-menu {
     display: flex;
-    /* grid-gap is better for spacing */
-    gap: 20px;
-    list-style: none;
-    text-align: center;
-    justify-content: flex-end;
+    align-items: center;
+    gap: clamp(1rem, 2.2vw, 2.25rem);
 }
 
 .nav-links {
-    color: var(--text-main);
-    text-decoration: none;
-    padding: 0.5rem 1rem;
-    height: 100%;
-    border-radius: var(--radius);
-    transition: all 0.2s ease;
+    position: relative;
+    display: inline-block;
+    padding: 0.35rem 0;
+    font-size: 0.94rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    opacity: 0.86;
+    transition: opacity 0.3s var(--ease-editorial);
 }
 
-.nav-links:hover {
-    background-color: var(--primary);
-    color: white;
+.nav-links::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 1.5px;
+    background-color: currentColor;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.35s var(--ease-editorial);
+}
+
+.nav-links:hover,
+.nav-links.is-active {
+    opacity: 1;
+}
+
+.nav-links:hover::after,
+.nav-links.is-active::after {
+    transform: scaleX(1);
 }
 
 .menu-icon {
     display: none;
-    color: var(--text-main);
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid currentColor;
+    opacity: 0.88;
 }
 
-.nav-links-estate {
-    background-color: var(--estate);
-    color: white !important;
-    font-weight: 800;
-    margin-left: 10px;
-    box-shadow: 0 4px 6px rgba(255, 66, 54, 0.2);
-}
+@media screen and (max-width: 900px) {
+    .menu-icon {
+        display: inline-flex;
+    }
 
-.nav-links-estate:hover {
-    background-color: #d63025;
-    /* Darker red-orange */
-    transform: translateY(-2px);
-    box-shadow: 0 6px 12px rgba(255, 66, 54, 0.3);
-}
+    .nav-drawer {
+        position: fixed;
+        top: 76px;
+        left: 0;
+        right: 0;
+        background-color: var(--page-bg);
+        color: var(--text-primary);
+        border-bottom: 1px solid var(--border-subtle);
+        padding: 1.25rem clamp(1.25rem, 4vw, 3rem) 2rem;
+        transform: translateY(-16px);
+        opacity: 0;
+        pointer-events: none;
+        visibility: hidden;
+        transition:
+            transform 0.35s var(--ease-editorial),
+            opacity 0.3s var(--ease-editorial),
+            visibility 0.3s var(--ease-editorial);
+    }
 
-@media screen and (max-width: 960px) {
-    .NavbarItems {
-        position: relative;
+    .nav-drawer.active {
+        transform: translateY(0);
+        opacity: 1;
+        pointer-events: auto;
+        visibility: visible;
     }
 
     .nav-menu {
-        display: flex;
         flex-direction: column;
-        width: 100%;
-        height: auto;
-        position: absolute;
-        top: 80px;
-        left: -100%;
-        opacity: 1;
-        transition: all 0.5s ease;
-        background-color: var(--surface);
-        box-shadow: var(--shadow);
-        padding: 20px 0;
+        align-items: stretch;
+        gap: 0;
     }
 
-    .nav-menu.active {
-        left: 0;
-        opacity: 1;
-        transition: all 0.5s ease;
-        z-index: 1;
+    .nav-item {
+        border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-item:last-child {
+        border-bottom: none;
     }
 
     .nav-links {
-        text-align: center;
-        padding: 2rem;
-        width: 100%;
-        display: table;
-    }
-
-    .menu-icon {
         display: block;
-        position: absolute;
-        top: 0;
-        right: 0;
-        transform: translate(-100%, 60%);
-        font-size: 1.8rem;
-        cursor: pointer;
-    }
-
-    .nav-links-estate {
-        margin: 0;
-        /* Reset desktop margin */
         width: 100%;
-        /* Match .nav-links width */
-        display: table;
-        /* Match .nav-links display */
-        border-radius: 0;
-        /* Optional: if you want it to look exactly like a row */
-        /* If you want it to look like a button still but centered: */
-        /* width: 90%; margin: 1rem auto; display: block; border-radius: var(--radius); */
-
-        /* User asked for "width equal to other elements", so 100% and table-like or block */
-        /* But keeping it colored: */
+        padding: 1rem 0;
+        font-family: var(--font-display);
+        font-size: 1.35rem;
+        font-weight: 500;
     }
 
-    /* Let's actually refine the mobile estate link to be consistent but colored */
-    .nav-links-estate {
-        margin: 0;
-        width: 100%;
-        display: block;
-        /* or table to match padding behavior? */
-        text-align: center;
-        padding: 2rem 0;
-        /* Match standard link vertical padding roughly, or keep standard padding */
-        /* nav-links has padding: 2rem */
-        padding: 2rem;
-        box-shadow: none;
-        /* Flatten for mobile menu if desired, or keep */
-        border-radius: 0;
+    .nav-links::after {
+        display: none;
     }
 
-    .nav-links-estate:hover {
-        transform: none;
-        box-shadow: none;
+    .nav-links.is-active {
+        color: var(--page-accent);
     }
 }

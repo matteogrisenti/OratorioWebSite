@@ -1,181 +1,62 @@
-/* Hero Section and intro handled by PageLayout.css */
+/* Surveillance Page — Dusty Sage / Matcha Palette */
 
-.surveillance-page {
-    padding-bottom: 6rem;
+.surveillance-layout {
+    align-items: start;
 }
 
-/* Content Section */
-.surveillance-content {
-    max-width: 900px;
-    margin: 0 auto 4rem;
+.surveillance-schedule {
     display: flex;
     flex-direction: column;
-    gap: 3rem;
+    align-items: flex-start;
+    gap: 1.5rem;
 }
 
-.text-block {
-    text-align: center;
-    font-size: 1.15rem;
-    color: var(--text-main);
-    line-height: 1.8;
-}
-
-.action-block {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 2rem;
-    background-color: #f8fff8;
-    /* Light green tint */
-    padding: 3rem;
-    border-radius: 20px;
-    border: 1px solid rgba(163, 217, 119, 0.3);
-    /* var(--surveillance) with opacity */
-}
-
-.action-text {
-    text-align: center;
-    font-size: 1.1rem;
-    color: var(--text-main);
-    max-width: 600px;
-}
-
-.btn-surveillance-large {
+.schedule-badge {
     display: inline-flex;
     align-items: center;
-    gap: 0.8rem;
-    background-color: white;
-    color: var(--surveillance);
-    border: 2px solid var(--surveillance);
-    padding: 1rem 3rem;
-    font-size: 1.2rem;
-    font-weight: 700;
-    border-radius: 50px;
-    transition: all 0.3s ease;
-}
-
-.btn-surveillance-large:hover {
-    background-color: var(--surveillance);
-    color: white;
-    transform: translateY(-3px);
-    box-shadow: 0 5px 15px rgba(163, 217, 119, 0.4);
-}
-
-@media (min-width: 768px) {
-    .action-block {
-        flex-direction: row;
-        justify-content: space-between;
-        text-align: left;
-    }
-
-    .action-text {
-        text-align: left;
-        flex: 1;
-    }
-}
-
-/* --- Seasonal Banner --- */
-.seasonal-banner {
-    position: relative;
-    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
-    border-radius: 1.2rem;
-    overflow: hidden;
-    margin: 2rem 0 0 0;
-    box-shadow: 0 8px 30px rgba(15, 52, 96, 0.35);
-}
-
-.seasonal-banner-ribbon {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 6px;
-    height: 100%;
-    background: linear-gradient(180deg, #f9ca24, #f0932b);
-    border-radius: 1.2rem 0 0 1.2rem;
-}
-
-.seasonal-banner-ribbon::after {
-    content: '';
-    position: absolute;
-    top: -30px;
-    left: -20px;
-    width: 120px;
-    height: 200%;
-    background: rgba(249, 202, 36, 0.06);
-    transform: rotate(-15deg);
-    pointer-events: none;
-}
-
-.seasonal-banner-content {
-    display: flex;
-    align-items: center;
-    gap: 1.5rem;
-    padding: 1.4rem 2rem 1.4rem 2.5rem;
-}
-
-.seasonal-banner-icon {
-    flex-shrink: 0;
-    width: 52px;
-    height: 52px;
-    background: rgba(249, 202, 36, 0.15);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #f9ca24;
-    border: 1px solid rgba(249, 202, 36, 0.3);
-}
-
-.seasonal-banner-text {
-    display: flex;
-    flex-direction: column;
-    gap: 0.3rem;
-}
-
-.seasonal-banner-text strong {
-    font-size: 1rem;
-    font-weight: 800;
-    color: #f9ca24;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-}
-
-.seasonal-banner-text span {
-    font-size: 0.95rem;
-    color: rgba(255, 255, 255, 0.75);
-    line-height: 1.5;
-}
-
-.seasonal-banner-text em {
-    color: #74b9ff;
-    font-style: normal;
+    gap: 0.6rem;
+    padding: 0.45rem 1rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--page-bg-alt);
+    border: 1px solid var(--border-subtle);
+    color: var(--page-accent);
+    font-size: 0.9rem;
     font-weight: 600;
 }
 
-/* --- Dimmed Content Overlay --- */
-.dimmed-content {
-    position: relative;
-    border-radius: 1.2rem;
-    overflow: hidden;
-    margin-top: 1rem;
+.surveillance-lead {
+    font-size: 1.1rem;
+    line-height: 1.75;
+    color: var(--text-secondary);
+    max-width: 46ch;
 }
 
-.dimmed-content::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: rgba(18, 24, 48, 0.55);
-    backdrop-filter: blur(1.5px);
-    -webkit-backdrop-filter: blur(1.5px);
-    border-radius: 1.2rem;
-    z-index: 10;
-    pointer-events: none;
+.surveillance-action-card {
+    background-color: var(--page-bg-alt);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: clamp(2rem, 4.5vw, 3.25rem);
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
 }
 
-.dimmed-content > * {
-    opacity: 0.45;
-    filter: grayscale(30%);
-    pointer-events: none;
-    user-select: none;
+.surveillance-action-card h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 3vw, 2.35rem);
+    font-weight: 500;
+    color: var(--text-primary);
 }
-
+
+.surveillance-action-card p {
+    font-size: 1.05rem;
+    line-height: 1.72;
+    color: var(--text-secondary);
+    max-width: 48ch;
+}
+
+.surveillance-cta-row {
+    margin-top: 0.75rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border-subtle);
+}

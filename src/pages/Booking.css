@@ -1,209 +1,159 @@
-/* Page Header - Hero Style handled by PageLayout.css */
+/* Booking Page — Dusty Butter / Sand Palette */
 
-/* Rooms Grid */
-.rooms-grid {
-    display: flex;
-    flex-direction: column;
-    gap: 3rem;
-    margin-bottom: 4rem;
-    max-width: 500px;
-    margin-left: auto;
-    margin-right: auto;
-}
-
-@media (min-width: 1024px) {
-    .rooms-grid {
-        flex-direction: row;
-        max-width: 1200px;
-        justify-content: center;
-        gap: 2rem;
-    }
-
-    .room-card {
-        flex: 1;
-        max-width: 500px;
-    }
-}
-
-/* Room Card */
-.room-card {
-    background: white;
-    border-radius: 20px;
-    overflow: hidden;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
-    transition: transform 0.3s ease;
-    border: 1px solid #f0f0f0;
-    display: flex;
-    flex-direction: column;
-}
-
-.card-media {
-    position: relative;
-    /* Carousel inside here */
-}
-
-/* Ensure carousel corners are square at bottom to merge with card? content has padding.
-   Actually image shows carousel is top part.
-*/
-.carousel-container {
-    border-radius: 0 !important;
-    /* Override default radius for card integration */
-}
-
-.card-badge {
-    position: absolute;
-    bottom: 20px;
-    left: 20px;
-    padding: 0.4rem 1rem;
-    border-radius: 20px;
-    font-weight: 700;
-    font-size: 0.8rem;
-    color: white;
-    z-index: 10;
-}
-
-.card-badge.svago {
-    background-color: var(--booking);
-    /* Yellow/Orange */
-}
-
-.card-badge.eventi {
-    background-color: var(--booking);
-}
-
-
-.card-content {
-    padding: 2rem;
-    text-align: left;
-    flex-grow: 1;
-    display: flex;
-    flex-direction: column;
-}
-
-.card-content h2 {
-    color: var(--booking);
-    margin-bottom: 1rem;
-    font-size: 1.5rem;
-    display: flex;
+.room-band {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem 3.5rem;
     align-items: center;
-    gap: 0.5rem;
 }
 
-.card-description {
-    font-size: 0.95rem;
-    color: var(--text-light);
-    margin-bottom: 1.5rem;
-    flex-grow: 1;
+@media (min-width: 900px) {
+    .room-band {
+        grid-template-columns: 3fr 2fr;
+    }
+
+    .room-band-reverse {
+        grid-template-columns: 2fr 3fr;
+    }
+
+    .room-band-reverse .room-details {
+        order: 1;
+    }
+
+    .room-band-reverse .room-media {
+        order: 2;
+    }
 }
 
-/* Tags */
-.card-tags {
+.room-media {
+    width: 100%;
+}
+
+.room-details {
     display: flex;
-    gap: 0.8rem;
-    flex-wrap: wrap;
-    margin-top: auto;
-    /* Push to bottom if consistent height needed */
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
 }
 
-.tag {
-    background-color: #f5f5f5;
-    padding: 0.5rem 1rem;
-    border-radius: 8px;
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: var(--text-main);
-}
-
-/* Booking Actions Section */
-.booking-actions-section {
-    text-align: center;
-    margin-bottom: 4rem;
-    background: #fff9e6;
-    /* Very light yellow background */
-    padding: 3rem;
-    border-radius: 20px;
-    border: 1px solid rgba(255, 195, 0, 0.2);
-}
-
-.contact-box {
-    margin-bottom: 2rem;
-}
-
-.contact-label {
-    font-size: 1.1rem;
-    color: var(--text-light);
-    margin-bottom: 0.5rem;
-}
-
-.email-link-large {
+.room-pill {
     display: inline-flex;
     align-items: center;
-    gap: 0.8rem;
-    color: var(--booking);
-    font-weight: 700;
-    font-size: clamp(1rem, 4vw, 1.5rem);
-    /* Responsive font size */
-    transition: transform 0.2s;
-    /* Ensure long emails break */
+    padding: 0.32rem 0.9rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-subtle);
+    background-color: var(--page-bg-alt);
+    color: var(--page-accent);
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+.room-details h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.9rem, 3.2vw, 2.65rem);
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    color: var(--text-primary);
+}
+
+.room-description {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: var(--text-secondary);
+    max-width: 44ch;
+}
+
+/* Booking Actions Band */
+.booking-actions-band {
+    margin-top: clamp(3rem, 6vw, 5rem);
+    padding: clamp(2rem, 4vw, 3.25rem);
+    border-radius: var(--radius-md);
+    background-color: var(--page-bg-alt);
+    border: 1px solid var(--border-subtle);
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    align-items: flex-start;
+}
+
+@media (min-width: 900px) {
+    .booking-actions-band {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+}
+
+.booking-contact-col {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    max-width: 100%;
+}
+
+.booking-action-label {
+    font-size: 1rem;
+    color: var(--text-secondary);
+}
+
+.booking-email-link {
+    font-family: var(--font-display);
+    font-size: clamp(1.1rem, 2.2vw, 1.55rem);
+    font-weight: 500;
+    color: var(--page-accent);
     word-break: break-word;
     overflow-wrap: anywhere;
-    max-width: 100%;
-    /* Ensure it doesn't exceed container */
 }
 
-.email-link-large:hover {
-    transform: scale(1.02);
-    /* No color change, just scale */
+.booking-regulation-col {
+    flex-shrink: 0;
 }
 
-.btn-warning-large {
-    background-color: white;
-    color: var(--pdf);
-    border: 2px solid var(--pdf);
-    padding: 1rem 2rem;
-    font-size: 1.1rem;
-    border-radius: 50px;
-    /* Pill shape */
+.btn-pdf {
+    border-color: var(--pdf-ink);
+    color: var(--pdf-ink);
+    background-color: var(--surface-paper);
 }
 
-.btn-warning-large:hover {
-    background-color: var(--pdf);
-    color: white;
+.btn-pdf:hover {
+    background-color: var(--pdf-ink);
+    border-color: var(--pdf-ink);
+    color: #FAF7F2;
 }
 
-/* General Info Section */
-.general-info-section {
-    padding: 4rem 2rem;
-    background-color: #fcfcfc;
-    border-radius: 20px;
-    text-align: center;
-    border-top: 1px solid #eee;
+/* Planimetry Section */
+.booking-section-heading {
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 3vw, 2.4rem);
+    margin-bottom: 1.15rem;
 }
 
-.info-subtitle {
-    max-width: 600px;
-    margin: 0 auto 3rem;
-    color: var(--text-light);
+.planimetry-text {
+    font-size: 1.05rem;
+    line-height: 1.72;
+    color: var(--text-secondary);
+    max-width: 44ch;
 }
 
-.planimetry-box {
-    margin-top: 2rem;
+.planimetry-frame {
+    background-color: var(--surface-paper);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: clamp(1.25rem, 3vw, 2rem);
 }
 
-.planimetry-box h3 {
-    font-size: 0.9rem;
-    text-transform: uppercase;
-    color: var(--text-light);
+.planimetry-caption {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-muted);
     margin-bottom: 1rem;
-    letter-spacing: 1px;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border-subtle);
 }
 
 .planimetry-image {
-    max-width: 100%;
-    width: 600px;
-    /* Fixed width for desktop/larger screens */
-    margin: 0 auto;
-    display: block;
-    border-radius: 12px;
-    border: 1px solid #e0e0e0;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-subtle);
 }
