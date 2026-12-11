@@ -1,6 +1,7 @@
 .navbar {
-    background-color: var(--surface);
-    box-shadow: var(--shadow);
+    background-color: #ffffff;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
     height: 80px;
     display: flex;
     justify-content: center;
@@ -19,7 +20,6 @@
     height: 80px;
     max-width: 100%;
     padding: 0 2rem;
-    /* Reduced padding to push content to edges */
 }
 
 .navbar-logo {
@@ -27,11 +27,12 @@
     justify-self: start;
     cursor: pointer;
     text-decoration: none;
-    font-size: 1.5rem;
+    font-size: clamp(1.1rem, 2vw, 1.45rem);
     display: flex;
     align-items: center;
     font-weight: bold;
     gap: 10px;
+    white-space: nowrap;
 }
 
 .logo-img {
@@ -41,125 +42,162 @@
 
 .nav-menu {
     display: flex;
-    /* grid-gap is better for spacing */
-    gap: 20px;
+    align-items: flex-end;
+    gap: 10px;
     list-style: none;
-    text-align: center;
+    height: 100%;
     justify-content: flex-end;
 }
 
+.nav-item {
+    display: flex;
+    align-items: flex-end;
+}
+
 .nav-links {
-    color: var(--text-main);
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     text-decoration: none;
-    padding: 0.5rem 1rem;
-    height: 100%;
-    border-radius: var(--radius);
-    transition: all 0.2s ease;
+    padding: 0.55rem 1.15rem;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.92rem;
+    line-height: 1.2;
+    white-space: nowrap;
+    /* White halo keeps each sticky tab distinct even over same-colored page heroes */
+    border: 2.5px solid #ffffff;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.14);
+    transform: translateY(10px);
+    transition:
+        transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
+        box-shadow 0.22s ease,
+        filter 0.2s ease;
 }
 
 .nav-links:hover {
-    background-color: var(--primary);
-    color: white;
+    transform: translateY(15px);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+    filter: brightness(1.04);
+}
+
+.nav-links.active {
+    transform: translateY(18px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.24);
+}
+
+.nav-links.active::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: currentColor;
+    margin-right: 7px;
+    flex-shrink: 0;
+}
+
+.nav-links:focus-visible {
+    outline: 2px solid var(--secondary);
+    outline-offset: 2px;
+}
+
+/* Page-colored post-it pills */
+.nav-tab-home {
+    background-color: #27ae60;
+    color: #ffffff;
+}
+
+.nav-tab-booking {
+    background-color: #ffc300;
+    color: #2c2200;
+}
+
+.nav-tab-surveillance {
+    background-color: #1B76BC;
+    color: #ffffff;
+}
+
+.nav-tab-membership {
+    background-color: #c2258a;
+    color: #ffffff;
+}
+
+.nav-tab-contact {
+    background-color: #e67e22;
+    color: #ffffff;
 }
 
 .menu-icon {
     display: none;
     color: var(--text-main);
-}
-
-.nav-links-estate {
-    background-color: var(--estate);
-    color: white !important;
-    font-weight: 800;
-    margin-left: 10px;
-    box-shadow: 0 4px 6px rgba(255, 66, 54, 0.2);
-}
-
-.nav-links-estate:hover {
-    background-color: #d63025;
-    /* Darker red-orange */
-    transform: translateY(-2px);
-    box-shadow: 0 6px 12px rgba(255, 66, 54, 0.3);
+    padding: 0.25rem;
 }
 
 @media screen and (max-width: 960px) {
-    .NavbarItems {
-        position: relative;
-    }
-
     .nav-menu {
         display: flex;
         flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-start;
+        gap: 0.75rem;
         width: 100%;
         height: auto;
         position: absolute;
         top: 80px;
         left: -100%;
         opacity: 1;
-        transition: all 0.5s ease;
-        background-color: var(--surface);
+        transition: all 0.4s ease;
+        background-color: #ffffff;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.08);
         box-shadow: var(--shadow);
-        padding: 20px 0;
+        padding: 1.25rem 1.5rem 1.75rem 0;
     }
 
     .nav-menu.active {
         left: 0;
         opacity: 1;
-        transition: all 0.5s ease;
         z-index: 1;
     }
 
-    .nav-links {
-        text-align: center;
-        padding: 2rem;
+    .nav-item {
         width: 100%;
-        display: table;
+        justify-content: flex-start;
+    }
+
+    .nav-links {
+        justify-content: flex-start;
+        width: 72%;
+        max-width: 280px;
+        padding: 0.9rem 1.5rem 0.9rem 1.75rem;
+        border-radius: 0 999px 999px 0;
+        border-left: none;
+        transform: none;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+        transition:
+            width 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
+            box-shadow 0.22s ease,
+            filter 0.2s ease;
+    }
+
+    .nav-links:hover {
+        width: 78%;
+        transform: none;
+        box-shadow: 0 5px 14px rgba(0, 0, 0, 0.18);
+    }
+
+    .nav-links.active {
+        width: 85%;
+        max-width: 320px;
+        transform: none;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
     }
 
     .menu-icon {
-        display: block;
-        position: absolute;
-        top: 0;
-        right: 0;
-        transform: translate(-100%, 60%);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
         font-size: 1.8rem;
         cursor: pointer;
-    }
-
-    .nav-links-estate {
-        margin: 0;
-        /* Reset desktop margin */
-        width: 100%;
-        /* Match .nav-links width */
-        display: table;
-        /* Match .nav-links display */
-        border-radius: 0;
-        /* Optional: if you want it to look exactly like a row */
-        /* If you want it to look like a button still but centered: */
-        /* width: 90%; margin: 1rem auto; display: block; border-radius: var(--radius); */
-
-        /* User asked for "width equal to other elements", so 100% and table-like or block */
-        /* But keeping it colored: */
-    }
-
-    /* Let's actually refine the mobile estate link to be consistent but colored */
-    .nav-links-estate {
-        margin: 0;
-        width: 100%;
-        display: block;
-        /* or table to match padding behavior? */
-        text-align: center;
-        padding: 2rem 0;
-        /* Match standard link vertical padding roughly, or keep standard padding */
-        /* nav-links has padding: 2rem */
-        padding: 2rem;
-        box-shadow: none;
-        /* Flatten for mobile menu if desired, or keep */
-        border-radius: 0;
-    }
-
-    .nav-links-estate:hover {
-        transform: none;
-        box-shadow: none;
     }
 }

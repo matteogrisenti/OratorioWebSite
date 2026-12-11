@@ -1,39 +1,54 @@
 import React, { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, NavLink } from 'react-router-dom'
 import { Menu, X } from 'lucide-react'
 import './Navbar.css'
+
+const NAV_ITEMS = [
+    { to: '/', label: 'Home', variant: 'home', end: true },
+    { to: '/prenota-sale', label: 'Prenota Sale', variant: 'booking' },
+    { to: '/sorveglianza', label: 'Sorveglianza', variant: 'surveillance' },
+    { to: '/tesseramento', label: 'Tesseramento', variant: 'membership' },
+    { to: '/contatti', label: 'Contatti', variant: 'contact' },
+]
 
 const Navbar = () => {
     const [isOpen, setIsOpen] = useState(false)
 
+    const closeMenu = () => setIsOpen(false)
+
     return (
         <nav className="navbar">
             <div className="navbar-container">
-                <Link to="/" className="navbar-logo">
+                <Link to="/" className="navbar-logo" onClick={closeMenu}>
                     <img src="/images/logo.png" alt="Oratorio del Bondone" className="logo-img" />
                     <span>Oratorio del Bondone</span>
                 </Link>
 
-                <div className="menu-icon" onClick={() => setIsOpen(!isOpen)}>
+                <button
+                    type="button"
+                    className="menu-icon"
+                    aria-label={isOpen ? 'Chiudi menu' : 'Apri menu'}
+                    aria-expanded={isOpen}
+                    onClick={() => setIsOpen(!isOpen)}
+                >
                     {isOpen ? <X /> : <Menu />}
-                </div>
+                </button>
 
                 <ul className={isOpen ? 'nav-menu active' : 'nav-menu'}>
-                    <li className="nav-item">
-                        <Link to="/" className="nav-links" onClick={() => setIsOpen(false)}>Home</Link>
-                    </li>
-                    <li className="nav-item">
-                        <Link to="/prenota-sale" className="nav-links" onClick={() => setIsOpen(false)}>Prenota Sale</Link>
-                    </li>
-                    <li className="nav-item">
-                        <Link to="/sorveglianza" className="nav-links" onClick={() => setIsOpen(false)}>Sorveglianza</Link>
-                    </li>
-                    <li className="nav-item">
-                        <Link to="/tesseramento" className="nav-links" onClick={() => setIsOpen(false)}>Tesseramento</Link>
-                    </li>
-                    <li className="nav-item">
-                        <Link to="/contatti" className="nav-links" onClick={() => setIsOpen(false)}>Contatti</Link>
-                    </li>
+                    {NAV_ITEMS.map(({ to, label, variant, end }) => (
+                        <li className="nav-item" key={to}>
+                            <NavLink
+                                to={to}
+                                end={end}
+                                className={({ isActive }) =>
+                                    `nav-links nav-tab-${variant}${isActive ? ' active' : ''}`
+                                }
+                                onClick={closeMenu}
+                            >
+                                {label}
+                            </NavLink>
+                        </li>
+                    ))}
                 </ul>
             </div>
         </nav>
