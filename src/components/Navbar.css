@@ -5,34 +5,18 @@
     right: 0;
     height: 76px;
     z-index: 120;
+    background-color: #ffffff;
+    border-bottom: 1px solid var(--border-subtle);
+    box-shadow: 0 2px 12px rgba(28, 28, 26, 0.06);
+    color: var(--text-primary);
     display: flex;
     align-items: center;
-    transition:
-        background-color 0.4s var(--ease-editorial),
-        border-color 0.4s var(--ease-editorial),
-        color 0.4s var(--ease-editorial),
-        backdrop-filter 0.4s var(--ease-editorial);
-}
-
-.navbar-overlay {
-    background-color: rgba(24, 24, 22, 0.24);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-bottom: 1px solid rgba(250, 247, 242, 0.16);
-    color: #FAF7F2;
-}
-
-.navbar-solid {
-    background-color: color-mix(in srgb, var(--page-bg) 88%, transparent);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border-bottom: 1px solid var(--border-subtle);
-    color: var(--text-primary);
 }
 
 .navbar-container {
     width: 100%;
     max-width: var(--container-width);
+    height: 100%;
     margin: 0 auto;
     padding: 0 clamp(1.25rem, 4vw, 3rem);
     display: flex;
@@ -46,6 +30,7 @@
     align-items: center;
     gap: 0.75rem;
     flex-shrink: 0;
+    color: var(--text-primary);
 }
 
 .logo-badge {
@@ -73,50 +58,98 @@
 
 .logo-title {
     font-family: var(--font-display);
-    font-size: 1.15rem;
+    font-size: clamp(1rem, 1.8vw, 1.18rem);
     font-weight: 500;
     letter-spacing: -0.02em;
     line-height: 1.1;
+    white-space: nowrap;
+}
+
+.nav-drawer {
+    height: 100%;
+    display: flex;
+    align-items: flex-end;
 }
 
 .nav-menu {
     display: flex;
-    align-items: center;
-    gap: clamp(1rem, 2.2vw, 2.25rem);
+    align-items: flex-end;
+    gap: 10px;
+    height: 100%;
+}
+
+.nav-item {
+    display: flex;
+    align-items: flex-end;
 }
 
 .nav-links {
     position: relative;
-    display: inline-block;
-    padding: 0.35rem 0;
-    font-size: 0.94rem;
-    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.52rem 1.1rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.9rem;
+    font-weight: 700;
     letter-spacing: -0.01em;
-    opacity: 0.86;
-    transition: opacity 0.3s var(--ease-editorial);
+    line-height: 1.2;
+    white-space: nowrap;
+    /* White outline keeps each bookmark pill distinct even over matching hero colors */
+    border: 2.5px solid #ffffff;
+    box-shadow: 0 3px 8px rgba(28, 28, 26, 0.14);
+    transform: translateY(10px);
+    transition:
+        transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
+        box-shadow 0.22s ease,
+        filter 0.2s ease;
 }
 
-.nav-links::after {
+.nav-links:hover {
+    transform: translateY(15px);
+    box-shadow: 0 6px 14px rgba(28, 28, 26, 0.2);
+    filter: brightness(1.04);
+}
+
+.nav-links.active {
+    transform: translateY(18px);
+    box-shadow: 0 8px 18px rgba(28, 28, 26, 0.24);
+}
+
+.nav-links.active::before {
     content: '';
-    position: absolute;
-    left: 0;
-    bottom: 0;
-    width: 100%;
-    height: 1.5px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
     background-color: currentColor;
-    transform: scaleX(0);
-    transform-origin: left center;
-    transition: transform 0.35s var(--ease-editorial);
+    margin-right: 7px;
+    flex-shrink: 0;
 }
 
-.nav-links:hover,
-.nav-links.is-active {
-    opacity: 1;
+/* Page-colored post-it pills */
+.nav-tab-home {
+    background-color: #27ae60;
+    color: #ffffff;
 }
 
-.nav-links:hover::after,
-.nav-links.is-active::after {
-    transform: scaleX(1);
+.nav-tab-booking {
+    background-color: #ffc300;
+    color: #2c2200;
+}
+
+.nav-tab-surveillance {
+    background-color: #1B76BC;
+    color: #ffffff;
+}
+
+.nav-tab-membership {
+    background-color: #c2258a;
+    color: #ffffff;
+}
+
+.nav-tab-contact {
+    background-color: #e67e22;
+    color: #ffffff;
 }
 
 .menu-icon {
@@ -126,11 +159,11 @@
     width: 40px;
     height: 40px;
     border-radius: 50%;
-    border: 1px solid currentColor;
-    opacity: 0.88;
+    border: 1px solid var(--border-strong);
+    color: var(--text-primary);
 }
 
-@media screen and (max-width: 900px) {
+@media screen and (max-width: 960px) {
     .menu-icon {
         display: inline-flex;
     }
@@ -140,10 +173,13 @@
         top: 76px;
         left: 0;
         right: 0;
-        background-color: var(--page-bg);
+        height: auto;
+        display: block;
+        background-color: #ffffff;
         color: var(--text-primary);
         border-bottom: 1px solid var(--border-subtle);
-        padding: 1.25rem clamp(1.25rem, 4vw, 3rem) 2rem;
+        box-shadow: 0 12px 24px rgba(28, 28, 26, 0.1);
+        padding: 1.25rem 1.5rem 1.75rem 0;
         transform: translateY(-16px);
         opacity: 0;
         pointer-events: none;
@@ -163,32 +199,41 @@
 
     .nav-menu {
         flex-direction: column;
-        align-items: stretch;
-        gap: 0;
+        align-items: flex-start;
+        height: auto;
+        gap: 0.75rem;
     }
 
     .nav-item {
-        border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .nav-item:last-child {
-        border-bottom: none;
+        width: 100%;
+        justify-content: flex-start;
     }
 
     .nav-links {
-        display: block;
-        width: 100%;
-        padding: 1rem 0;
-        font-family: var(--font-display);
-        font-size: 1.35rem;
-        font-weight: 500;
+        justify-content: flex-start;
+        width: 72%;
+        max-width: 280px;
+        padding: 0.85rem 1.5rem 0.85rem 1.75rem;
+        border-radius: 0 999px 999px 0;
+        border-left: none;
+        transform: none;
+        box-shadow: 0 3px 10px rgba(28, 28, 26, 0.12);
+        transition:
+            width 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
+            box-shadow 0.22s ease,
+            filter 0.2s ease;
     }
 
-    .nav-links::after {
-        display: none;
+    .nav-links:hover {
+        width: 78%;
+        transform: none;
+        box-shadow: 0 5px 14px rgba(28, 28, 26, 0.18);
     }
 
-    .nav-links.is-active {
-        color: var(--page-accent);
+    .nav-links.active {
+        width: 85%;
+        max-width: 320px;
+        transform: none;
+        box-shadow: 0 6px 16px rgba(28, 28, 26, 0.22);
     }
 }

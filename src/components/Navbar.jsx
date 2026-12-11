@@ -1,35 +1,25 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState } from 'react'
 import { NavLink, Link } from 'react-router-dom'
 import { Menu, X } from 'lucide-react'
 import './Navbar.css'
 
 const NAV_ITEMS = [
-    { to: '/', label: 'Home', end: true },
-    { to: '/prenota-sale', label: 'Prenota Sale' },
-    { to: '/sorveglianza', label: 'Sorveglianza' },
-    { to: '/tesseramento', label: 'Tesseramento' },
-    { to: '/contatti', label: 'Contatti' },
+    { to: '/', label: 'Home', variant: 'home', end: true },
+    { to: '/prenota-sale', label: 'Prenota Sale', variant: 'booking' },
+    { to: '/sorveglianza', label: 'Sorveglianza', variant: 'surveillance' },
+    { to: '/tesseramento', label: 'Tesseramento', variant: 'membership' },
+    { to: '/contatti', label: 'Contatti', variant: 'contact' },
 ]
 
-const Navbar = ({ isHome = false }) => {
+const Navbar = () => {
     const [isOpen, setIsOpen] = useState(false)
-    const [isScrolled, setIsScrolled] = useState(false)
 
-    useEffect(() => {
-        const handleScroll = () => {
-            setIsScrolled(window.scrollY > 40)
-        }
-        handleScroll()
-        window.addEventListener('scroll', handleScroll, { passive: true })
-        return () => window.removeEventListener('scroll', handleScroll)
-    }, [])
-
-    const overlayMode = isHome && !isScrolled && !isOpen
+    const closeMenu = () => setIsOpen(false)
 
     return (
-        <header className={`navbar ${overlayMode ? 'navbar-overlay' : 'navbar-solid'}`}>
+        <header className="navbar">
             <div className="navbar-container">
-                <Link to="/" className="navbar-logo" onClick={() => setIsOpen(false)}>
+                <Link to="/" className="navbar-logo" onClick={closeMenu}>
                     <span className="logo-badge">
                         <img src="/images/logo.png" alt="Oratorio del Bondone" className="logo-img" />
                     </span>
@@ -48,17 +38,17 @@ const Navbar = ({ isHome = false }) => {
 
                 <nav aria-label="Navigazione principale" className={isOpen ? 'nav-drawer active' : 'nav-drawer'}>
                     <ul className="nav-menu">
-                        {NAV_ITEMS.map((item) => (
-                            <li key={item.to} className="nav-item">
+                        {NAV_ITEMS.map(({ to, label, variant, end }) => (
+                            <li key={to} className="nav-item">
                                 <NavLink
-                                    to={item.to}
-                                    end={item.end}
+                                    to={to}
+                                    end={end}
                                     className={({ isActive }) =>
-                                        `nav-links ${isActive ? 'is-active' : ''}`
+                                        `nav-links nav-tab-${variant}${isActive ? ' active' : ''}`
                                     }
-                                    onClick={() => setIsOpen(false)}
+                                    onClick={closeMenu}
                                 >
-                                    {item.label}
+                                    {label}
                                 </NavLink>
                             </li>
                         ))}
