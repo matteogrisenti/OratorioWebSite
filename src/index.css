@@ -12,20 +12,20 @@
   --accent-home: #7E4826;
 
   --bg-page-booking: #F4EFE6;
-  --bg-page-booking-alt: #EAE2D3;
-  --accent-booking: #7F4F15;
+  --bg-page-booking-alt: #FBF1CC;
+  --accent-booking: #8A6200;
 
-  --bg-page-surveillance: #E6ECE5;
-  --bg-page-surveillance-alt: #DCE5DB;
-  --accent-surveillance: #2B4B34;
+  --bg-page-surveillance: #F4EFE6;
+  --bg-page-surveillance-alt: #E5EFF8;
+  --accent-surveillance: #1B76BC;
 
-  --bg-page-membership: #F3E5DC;
-  --bg-page-membership-alt: #EEDAD0;
-  --accent-membership: #843B2C;
+  --bg-page-membership: #F4EFE6;
+  --bg-page-membership-alt: #F6E6F0;
+  --accent-membership: #c2258a;
 
-  --bg-page-contact: #E2EAEF;
-  --bg-page-contact-alt: #D6E2EA;
-  --accent-contact: #244760;
+  --bg-page-contact: #F4EFE6;
+  --bg-page-contact-alt: #FBEBD9;
+  --accent-contact: #d9680b;
 
   /* Active Route Defaults (overridden by route theme class) */
   --page-bg: var(--bg-page-home);
@@ -38,7 +38,7 @@
   --pdf-ink: #8E2424;
 
   /* Typography */
-  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-display: 'Fredoka', 'Plus Jakarta Sans', system-ui, sans-serif;
   --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
 
   /* Layout & Rhythm */
@@ -138,9 +138,9 @@ h4,
 .font-display {
   font-family: var(--font-display);
   color: var(--text-primary);
-  font-weight: 500;
-  line-height: 1.1;
-  letter-spacing: -0.025em;
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
 }
 
 a {

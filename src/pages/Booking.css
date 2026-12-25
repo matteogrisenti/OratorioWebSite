@@ -1,19 +1,66 @@
-/* Booking Page — Dusty Butter / Sand Palette */
+/* Sale Page — Home Cream (#F4EFE6) + Navbar Yellow (#ffc300) */
 
+.booking-page {
+    background-color: var(--bg-page-home);
+    color: var(--text-primary);
+    padding-bottom: clamp(4.5rem, 8vw, 7rem);
+}
+
+/* --- Yellow Header Band (connects visually to the navbar pill) --- */
+.sale-hero {
+    background-color: #ffc300;
+    color: #2c2200;
+    padding: clamp(6.75rem, 12vh, 8.75rem) 0 clamp(3rem, 6vw, 4.5rem);
+    border-bottom: 4px solid #ffffff;
+    box-shadow: 0 8px 24px rgba(186, 140, 0, 0.16);
+}
+
+.sale-hero-copy {
+    max-width: 46rem;
+}
+
+.sale-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.8rem, 6vw, 4.75rem);
+    font-weight: 700;
+    font-variation-settings: "wdth" 105;
+    line-height: 1;
+    letter-spacing: -0.015em;
+    color: #2c2200;
+    margin-bottom: 1.15rem;
+}
+
+.sale-intro {
+    font-size: clamp(1.06rem, 1.55vw, 1.24rem);
+    line-height: 1.62;
+    color: rgba(44, 34, 0, 0.88);
+    max-width: 56ch;
+}
+
+/* --- Warm Cream Body --- */
+.sale-body {
+    padding-top: clamp(3rem, 6vw, 4.5rem);
+    display: flex;
+    flex-direction: column;
+}
+
+.sale-divider {
+    border: 0;
+    border-top: 1px solid var(--border-subtle);
+    margin: clamp(2.25rem, 4.5vw, 3.5rem) 0;
+}
+
+/* --- Room Bands (Compact 50/50 Split) --- */
 .room-band {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 2rem 3.5rem;
+    gap: 1.75rem 3rem;
     align-items: center;
 }
 
-@media (min-width: 900px) {
+@media (min-width: 860px) {
     .room-band {
-        grid-template-columns: 3fr 2fr;
-    }
-
-    .room-band-reverse {
-        grid-template-columns: 2fr 3fr;
+        grid-template-columns: 1fr 1fr;
     }
 
     .room-band-reverse .room-details {
@@ -27,133 +74,185 @@
 
 .room-media {
     width: 100%;
+    max-width: 520px;
+}
+
+.room-band-reverse .room-media {
+    justify-self: end;
+}
+
+.room-media .carousel-container {
+    border-radius: 20px;
+    border: 3px solid #ffffff;
+    box-shadow: 0 8px 24px rgba(28, 28, 26, 0.12);
 }
 
 .room-details {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 1rem;
-}
-
-.room-pill {
-    display: inline-flex;
-    align-items: center;
-    padding: 0.32rem 0.9rem;
-    border-radius: var(--radius-pill);
-    border: 1px solid var(--border-subtle);
-    background-color: var(--page-bg-alt);
-    color: var(--page-accent);
-    font-size: 0.82rem;
-    font-weight: 600;
+    gap: 0.85rem;
 }
 
 .room-details h2 {
     font-family: var(--font-display);
-    font-size: clamp(1.9rem, 3.2vw, 2.65rem);
-    font-weight: 500;
-    letter-spacing: -0.025em;
+    font-size: clamp(1.85rem, 3vw, 2.45rem);
+    font-weight: 600;
+    letter-spacing: -0.015em;
     color: var(--text-primary);
 }
 
 .room-description {
     font-size: 1.05rem;
-    line-height: 1.7;
+    line-height: 1.68;
     color: var(--text-secondary);
     max-width: 44ch;
 }
 
-/* Booking Actions Band */
-.booking-actions-band {
-    margin-top: clamp(3rem, 6vw, 5rem);
-    padding: clamp(2rem, 4vw, 3.25rem);
-    border-radius: var(--radius-md);
-    background-color: var(--page-bg-alt);
-    border: 1px solid var(--border-subtle);
-    display: flex;
-    flex-direction: column;
-    gap: 2rem;
-    align-items: flex-start;
+/* --- Planimetry Section --- */
+.sale-planimetry {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.75rem 3rem;
+    align-items: center;
 }
 
-@media (min-width: 900px) {
-    .booking-actions-band {
-        flex-direction: row;
-        justify-content: space-between;
-        align-items: center;
+@media (min-width: 860px) {
+    .sale-planimetry {
+        grid-template-columns: 2fr 3fr;
     }
 }
 
-.booking-contact-col {
-    display: flex;
-    flex-direction: column;
-    gap: 0.65rem;
-    max-width: 100%;
-}
-
-.booking-action-label {
-    font-size: 1rem;
-    color: var(--text-secondary);
-}
-
-.booking-email-link {
+.sale-section-heading {
     font-family: var(--font-display);
-    font-size: clamp(1.1rem, 2.2vw, 1.55rem);
-    font-weight: 500;
-    color: var(--page-accent);
-    word-break: break-word;
-    overflow-wrap: anywhere;
-}
-
-.booking-regulation-col {
-    flex-shrink: 0;
-}
-
-.btn-pdf {
-    border-color: var(--pdf-ink);
-    color: var(--pdf-ink);
-    background-color: var(--surface-paper);
-}
-
-.btn-pdf:hover {
-    background-color: var(--pdf-ink);
-    border-color: var(--pdf-ink);
-    color: #FAF7F2;
-}
-
-/* Planimetry Section */
-.booking-section-heading {
-    font-family: var(--font-display);
-    font-size: clamp(1.75rem, 3vw, 2.4rem);
-    margin-bottom: 1.15rem;
+    font-size: clamp(1.65rem, 2.8vw, 2.15rem);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--text-primary);
+    margin-bottom: 0.85rem;
 }
 
 .planimetry-text {
-    font-size: 1.05rem;
-    line-height: 1.72;
+    font-size: 1.03rem;
+    line-height: 1.68;
     color: var(--text-secondary);
-    max-width: 44ch;
+    max-width: 42ch;
 }
 
 .planimetry-frame {
-    background-color: var(--surface-paper);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-md);
-    padding: clamp(1.25rem, 3vw, 2rem);
+    background-color: #ffffff;
+    border: 3px solid #ffffff;
+    border-radius: 20px;
+    padding: 0.85rem;
+    box-shadow: 0 8px 24px rgba(28, 28, 26, 0.1);
 }
 
-.planimetry-caption {
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: var(--text-muted);
-    margin-bottom: 1rem;
-    padding-bottom: 0.75rem;
-    border-bottom: 1px solid var(--border-subtle);
+.planimetry-link {
+    display: block;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(28, 28, 26, 0.08);
+    transition: opacity 0.2s ease;
+}
+
+.planimetry-link:hover {
+    opacity: 0.94;
 }
 
 .planimetry-image {
     width: 100%;
     height: auto;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--border-subtle);
+    display: block;
+}
+
+.planimetry-caption {
+    margin-top: 0.65rem;
+    font-size: 0.86rem;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+/* --- Final Compact Community Note --- */
+.sale-note {
+    margin-top: clamp(2.75rem, 5vw, 4rem);
+    padding: 1.5rem 1.75rem;
+    border-radius: 18px;
+    background-color: #fbf1cc;
+    border: 2px solid #ffffff;
+    box-shadow: 0 4px 16px rgba(44, 34, 0, 0.08);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.15rem;
+}
+
+@media (min-width: 860px) {
+    .sale-note {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 2rem;
+    }
+}
+
+.sale-note-copy p {
+    font-size: 0.98rem;
+    line-height: 1.62;
+    color: #2c2200;
+    max-width: 56ch;
+}
+
+.sale-note-copy strong {
+    color: #2c2200;
+    font-weight: 700;
+    word-break: break-word;
+}
+
+.sale-note-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.85rem 1.25rem;
+    flex-shrink: 0;
+}
+
+.sale-copy-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.78rem 1.45rem;
+    border-radius: var(--radius-pill);
+    background-color: #ffc300;
+    border: 2px solid #ffffff;
+    color: #2c2200;
+    font-family: var(--font-body);
+    font-size: 0.92rem;
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(44, 34, 0, 0.14);
+    transition:
+        transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1),
+        filter 0.2s ease;
+}
+
+.sale-copy-btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.04);
+}
+
+.sale-reg-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: #6b4c00;
+    padding-bottom: 2px;
+    border-bottom: 1.5px solid rgba(107, 76, 0, 0.45);
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.sale-reg-link:hover {
+    color: #2c2200;
+    border-bottom-color: #2c2200;
 }

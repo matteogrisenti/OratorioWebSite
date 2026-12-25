@@ -1,92 +1,115 @@
 import React from 'react'
-import { FileText, ArrowUpRight } from 'lucide-react'
+import { FileText, Download, ExternalLink } from 'lucide-react'
 import '../PageLayout.css'
 import './Membership.css'
 
+const MODULE_PDF_URL = '/media/tesseramento_27.pdf'
+const INSTRUCTIONS_IMG_URL = '/images/Istruzione_Tesseramento.png'
+
 const Membership = () => {
     return (
-        <div className="editorial-page membership-page">
-            <header className="page-header">
-                <div className="container page-header-grid">
-                    <h1 className="page-title">Tesseramento</h1>
-                    <p className="page-intro">
-                        Qui potrete scaricare il PDF del modulo di Tesseramento al NOI Oratorio del Bondone.
-                    </p>
+        <div className="membership-page">
+            {/* Magenta Header Band matching the Navbar tab */}
+            <header className="memb-hero">
+                <div className="container">
+                    <div className="memb-hero-copy">
+                        <h1 className="memb-title">Tesseramento</h1>
+                        <p className="memb-intro">
+                            La tessera annuale al Noi Oratorio del Bondone permette di partecipare alle attività
+                            in sicurezza e contribuisce a tenere vivo l’oratorio per i ragazzi e le famiglie del territorio.
+                        </p>
+                    </div>
                 </div>
             </header>
 
-            <div className="container">
-                {/* Benefits Section — 40/60 Asymmetric Split */}
-                <section className="asymmetric-split benefits-section" aria-labelledby="benefits-heading">
-                    <div>
-                        <h2 id="benefits-heading" className="membership-section-heading">
-                            Perché tesserarsi?
-                        </h2>
-                    </div>
+            {/* Warm Cream Body — 2-Column Split */}
+            <div className="container memb-body">
+                <div className="memb-split">
+                    {/* Left Column: Descriptive Copy + PDF Download */}
+                    <section className="memb-content" aria-labelledby="memb-purpose-heading">
+                        <div className="memb-block">
+                            <h2 id="memb-purpose-heading">A cosa serve la tessera</h2>
+                            <p>
+                                Il tesseramento non è una semplice formalità: serve prima di tutto a garantire
+                                la <strong>copertura assicurativa</strong> durante tutte le attività organizzate
+                                dall’oratorio, come i sabati sera, il grest estivo e i campeggi.
+                            </p>
+                            <p>
+                                La quota annuale rappresenta anche un <strong>sostegno concreto</strong> per
+                                l’associazione, utile a coprire le spese di gestione quotidiane e a rendere
+                                possibili le iniziative dedicate alla comunità.
+                            </p>
+                        </div>
 
-                    <div className="benefits-list">
-                        <article className="benefit-row">
-                            <h3>Assicurazione</h3>
-                            <p>Copertura assicurativa durante tutte le attività organizzate dall'oratorio.</p>
-                        </article>
-                        {/* <article className="benefit-row">
-                            <h3>Agevolazioni</h3>
-                            <p>Prezzi vantaggiosi per le gite, i campi estivi e tutte le proposte dell'oratorio.</p>
-                        </article> */}
-                        <article className="benefit-row">
-                            <h3>Sostegno</h3>
-                            <p>Contribuisci concretamente alle spese di gestione e alle iniziative per i ragazzi.</p>
-                        </article>
-                    </div>
-                </section>
+                        <div className="memb-block">
+                            <h2>Come compilare e consegnare il modulo</h2>
+                            <ul className="memb-list">
+                                <li>
+                                    Scarica e stampa il PDF qui sotto (se è un <strong>nuovo tesseramento</strong>{' '}
+                                    compila tutti i campi; per un <strong>rinnovo</strong> bastano quelli evidenziati
+                                    nell’immagine a fianco).
+                                </li>
+                                <li>
+                                    Consegna il modulo firmato in oratorio nei momenti dedicati.
+                                </li>
+                                <li>
+                                    La quota associativa è di <strong>10€</strong>.
+                                </li>
+                            </ul>
+                        </div>
 
-                {/* Download Section */}
-                <section className="download-band" aria-label="Modulo di tesseramento">
-                    <div className="download-copy">
-                        <p>
-                            Una volta scaricato e stampato, compilalo in tutte le sue voci
-                            e consegnalo nei momenti dedicati.
-                        </p>
-                        <p className="membership-fee">
-                            NB: la quota associativa è di 10€
-                        </p>
-                    </div>
+                        <div className="memb-download-row">
+                            <a
+                                href={MODULE_PDF_URL}
+                                download
+                                className="memb-pdf-btn"
+                            >
+                                <Download size={19} strokeWidth={2.2} />
+                                <span>Scarica il modulo PDF</span>
+                            </a>
+                            <a
+                                href={MODULE_PDF_URL}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="memb-pdf-secondary"
+                            >
+                                <FileText size={16} strokeWidth={2} />
+                                <span>Apri nel browser</span>
+                                <ExternalLink size={14} strokeWidth={2} />
+                            </a>
+                        </div>
+                    </section>
 
-                    <div className="download-action">
-                        <a
-                            href="/media/modulo_tesseramento_26.pdf"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="btn-editorial btn-pdf"
-                        >
-                            <FileText size={18} strokeWidth={1.75} />
-                            <span>Tesseramento</span>
-                            <ArrowUpRight size={16} strokeWidth={1.75} />
-                        </a>
-                    </div>
-                </section>
-
-                <hr className="hairline-divider" />
-
-                {/* Instructions Section — 40/60 Asymmetric Split */}
-                <section className="asymmetric-split instructions-section" aria-labelledby="instructions-heading">
-                    <div>
-                        <h2 id="instructions-heading" className="membership-section-heading">
-                            Istruzioni per la compilazione
-                        </h2>
-                        <p className="instructions-note">
-                            Segui i passaggi indicati nella scheda qui accanto per completare correttamente il modulo prima della consegna.
-                        </p>
-                    </div>
-
-                    <figure className="instructions-frame">
-                        <img
-                            src="/images/Istruzione_Tesseramento.png"
-                            alt="Istruzioni Tesseramento"
-                            className="instructions-image"
-                        />
-                    </figure>
-                </section>
+                    {/* Right Column: Instructions Image */}
+                    <aside className="memb-visual" aria-label="Istruzioni per la compilazione">
+                        <figure className="memb-image-frame">
+                            <a
+                                href={INSTRUCTIONS_IMG_URL}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="memb-image-link"
+                                title="Apri l'immagine a schermo intero"
+                            >
+                                <img
+                                    src={INSTRUCTIONS_IMG_URL}
+                                    alt="Istruzioni per la compilazione del modulo di tesseramento 2026"
+                                    className="memb-image"
+                                />
+                            </a>
+                            <figcaption className="memb-caption">
+                                Scheda istruzioni per la compilazione.{' '}
+                                <a
+                                    href={INSTRUCTIONS_IMG_URL}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="memb-caption-link"
+                                >
+                                    Apri ingrandita
+                                </a>
+                            </figcaption>
+                        </figure>
+                    </aside>
+                </div>
             </div>
         </div>
     )

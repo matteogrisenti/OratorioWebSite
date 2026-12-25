@@ -1,62 +1,155 @@
-/* Surveillance Page — Dusty Sage / Matcha Palette */
+/* Surveillance Page — Home Cream (#F4EFE6) + Navbar Blue (#1B76BC) */
 
-.surveillance-layout {
-    align-items: start;
+.surveillance-page {
+    background-color: var(--bg-page-home);
+    color: var(--text-primary);
+    padding-bottom: clamp(4.5rem, 8vw, 7rem);
 }
 
-.surveillance-schedule {
+/* --- Blue Header Band (connects visually to the navbar pill) --- */
+.surv-hero {
+    background-color: #1B76BC;
+    color: #ffffff;
+    padding: clamp(6.75rem, 12vh, 8.75rem) 0 clamp(3rem, 6vw, 4.5rem);
+    border-bottom: 4px solid #ffffff;
+    box-shadow: 0 8px 24px rgba(27, 118, 188, 0.18);
+}
+
+.surv-hero-copy {
+    max-width: 46rem;
+}
+
+.surv-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.8rem, 6vw, 4.75rem);
+    font-weight: 700;
+    font-variation-settings: "wdth" 105;
+    line-height: 1;
+    letter-spacing: -0.015em;
+    color: #ffffff;
+    margin-bottom: 1.2rem;
+}
+
+.surv-intro {
+    font-size: clamp(1.06rem, 1.55vw, 1.25rem);
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.94);
+    max-width: 56ch;
+}
+
+.surv-intro strong {
+    color: #ffffff;
+    font-weight: 700;
+}
+
+/* --- Warm Cream Body --- */
+.surv-body {
+    padding-top: clamp(3rem, 6vw, 4.5rem);
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    gap: 1.5rem;
+    gap: clamp(2.5rem, 4.5vw, 3.5rem);
 }
 
-.schedule-badge {
+/* --- Simple 2-Step List --- */
+.surv-text-section h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.85rem, 3.2vw, 2.45rem);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--text-primary);
+    margin-bottom: 1.35rem;
+}
+
+.surv-steps-list {
+    list-style: none;
+    counter-reset: surv-step;
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+    max-width: 60ch;
+}
+
+.surv-steps-list li {
+    counter-increment: surv-step;
+    position: relative;
+    padding-left: 2.75rem;
+    font-size: 1.08rem;
+    line-height: 1.65;
+    color: var(--text-secondary);
+}
+
+.surv-steps-list li::before {
+    content: counter(surv-step);
+    position: absolute;
+    left: 0;
+    top: 0.08em;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background-color: #1B76BC;
+    color: #ffffff;
+    font-family: var(--font-display);
+    font-size: 0.98rem;
+    font-weight: 700;
     display: inline-flex;
     align-items: center;
-    gap: 0.6rem;
-    padding: 0.45rem 1rem;
-    border-radius: var(--radius-pill);
-    background-color: var(--page-bg-alt);
-    border: 1px solid var(--border-subtle);
-    color: var(--page-accent);
-    font-size: 0.9rem;
-    font-weight: 600;
+    justify-content: center;
 }
 
-.surveillance-lead {
-    font-size: 1.1rem;
-    line-height: 1.75;
-    color: var(--text-secondary);
-    max-width: 46ch;
-}
-
-.surveillance-action-card {
-    background-color: var(--page-bg-alt);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-md);
-    padding: clamp(2rem, 4.5vw, 3.25rem);
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
-}
-
-.surveillance-action-card h2 {
-    font-family: var(--font-display);
-    font-size: clamp(1.75rem, 3vw, 2.35rem);
-    font-weight: 500;
+.surv-steps-list strong {
     color: var(--text-primary);
+    font-weight: 700;
 }
 
-.surveillance-action-card p {
-    font-size: 1.05rem;
-    line-height: 1.72;
-    color: var(--text-secondary);
-    max-width: 48ch;
+/* --- Google Sheets Green Button --- */
+.surv-sheet-action {
+    margin-top: 2.15rem;
 }
 
-.surveillance-cta-row {
-    margin-top: 0.75rem;
-    padding-top: 1.5rem;
+.surv-sheet-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    padding: 0.98rem 1.95rem;
+    border-radius: var(--radius-pill);
+    background-color: #188038;
+    border: 2.5px solid #ffffff;
+    color: #ffffff;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    box-shadow: 0 6px 16px rgba(24, 128, 56, 0.28);
+    transition:
+        transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
+        box-shadow 0.22s ease,
+        background-color 0.2s ease;
+}
+
+.surv-sheet-btn:hover {
+    background-color: #137333;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(24, 128, 56, 0.34);
+    color: #ffffff;
+}
+
+.surv-sheet-btn:focus-visible {
+    outline: 3px solid #188038;
+    outline-offset: 3px;
+}
+
+/* --- Quiet Footer Note --- */
+.surv-footer-note {
+    padding-top: 1.75rem;
     border-top: 1px solid var(--border-subtle);
+    font-size: 0.96rem;
+    color: var(--text-secondary);
+}
+
+.surv-help-link {
+    color: #145b91;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
 }

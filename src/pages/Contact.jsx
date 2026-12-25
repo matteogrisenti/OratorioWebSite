@@ -5,23 +5,26 @@ import './Contact.css'
 
 const Contact = () => {
     return (
-        <div className="editorial-page contact-page">
-            <header className="page-header">
-                <div className="container page-header-grid">
-                    <h1 className="page-title">Contatti</h1>
-                    <p className="page-intro">
-                        Siamo sempre disponibili per rispondere alle tue domande e accoglierti nel nostro Oratorio.
-                    </p>
+        <div className="contact-page">
+            {/* Orange Header Band matching the Navbar tab */}
+            <header className="cont-hero">
+                <div className="container">
+                    <div className="cont-hero-copy">
+                        <h1 className="cont-title">Contatti</h1>
+                        <p className="cont-intro">
+                            Siamo sempre disponibili per rispondere alle tue domande e accoglierti nel nostro Oratorio.
+                        </p>
+                    </div>
                 </div>
             </header>
 
-            <div className="container">
+            <div className="container cont-body">
                 <div className="asymmetric-split contact-layout">
                     {/* Information Column (40%) */}
                     <div className="contact-details-list">
                         <div className="contact-item">
                             <span className="contact-icon-circle" aria-hidden="true">
-                                <MapPin size={20} strokeWidth={1.65} />
+                                <MapPin size={21} strokeWidth={2.1} />
                             </span>
                             <div className="contact-item-body">
                                 <h2>Dove Siamo</h2>
@@ -34,7 +37,7 @@ const Contact = () => {
 
                         <div className="contact-item">
                             <span className="contact-icon-circle" aria-hidden="true">
-                                <Mail size={20} strokeWidth={1.65} />
+                                <Mail size={21} strokeWidth={2.1} />
                             </span>
                             <div className="contact-item-body">
                                 <h2>Email Generale</h2>
@@ -51,7 +54,7 @@ const Contact = () => {
 
                         <div className="contact-item">
                             <span className="contact-icon-circle" aria-hidden="true">
-                                <Mail size={20} strokeWidth={1.65} />
+                                <Mail size={21} strokeWidth={2.1} />
                             </span>
                             <div className="contact-item-body">
                                 <h2>Prenotazione Sale</h2>

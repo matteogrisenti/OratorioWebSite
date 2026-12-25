@@ -1,125 +1,231 @@
-/* Membership Page — Powder Terracotta / Dusty Peach Palette */
+/* Membership Page — Home Cream (#F4EFE6) + Navbar Magenta (#c2258a) */
 
-.membership-section-heading {
-    font-family: var(--font-display);
-    font-size: clamp(1.75rem, 3.1vw, 2.45rem);
-    font-weight: 500;
+.membership-page {
+    background-color: var(--bg-page-home);
     color: var(--text-primary);
+    padding-bottom: clamp(4.5rem, 8vw, 7rem);
 }
 
-.benefits-list {
-    display: flex;
-    flex-direction: column;
+/* --- Magenta Header Band (connects visually to the navbar pill) --- */
+.memb-hero {
+    background-color: #c2258a;
+    color: #ffffff;
+    padding: clamp(6.75rem, 12vh, 8.75rem) 0 clamp(3rem, 6vw, 4.5rem);
+    border-bottom: 4px solid #ffffff;
+    box-shadow: 0 8px 24px rgba(194, 37, 138, 0.18);
 }
 
-.benefit-row {
-    padding: 1.65rem 0;
-    border-top: 1px solid var(--border-subtle);
+.memb-hero-copy {
+    max-width: 48rem;
+}
+
+.memb-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.8rem, 6vw, 4.75rem);
+    font-weight: 700;
+    font-variation-settings: "wdth" 105;
+    line-height: 1;
+    letter-spacing: -0.015em;
+    color: #ffffff;
+    margin-bottom: 1.2rem;
+}
+
+.memb-intro {
+    font-size: clamp(1.06rem, 1.55vw, 1.25rem);
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.94);
+    max-width: 58ch;
+}
+
+/* --- Warm Cream Body & 2-Column Split --- */
+.memb-body {
+    padding-top: clamp(3rem, 6vw, 4.75rem);
+}
+
+.memb-split {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 0.65rem 2rem;
-    align-items: baseline;
+    gap: 2.75rem 3.5rem;
+    align-items: start;
 }
 
-.benefit-row:last-child {
-    border-bottom: 1px solid var(--border-subtle);
-}
-
-@media (min-width: 680px) {
-    .benefit-row {
-        grid-template-columns: 0.9fr 1.6fr;
+@media (min-width: 920px) {
+    .memb-split {
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
     }
 }
 
-.benefit-row h3 {
-    font-family: var(--font-display);
-    font-size: 1.35rem;
-    font-weight: 500;
-    color: var(--page-accent);
-}
-
-.benefit-row p {
-    font-size: 1.02rem;
-    line-height: 1.65;
-    color: var(--text-secondary);
-}
-
-/* Download Band */
-.download-band {
-    margin-top: clamp(3rem, 6vw, 4.75rem);
-    padding: clamp(2rem, 4.5vw, 3.25rem);
-    border-radius: var(--radius-md);
-    background-color: var(--page-bg-alt);
-    border: 1px solid var(--border-subtle);
+/* --- Left Column: Copy + PDF Download --- */
+.memb-content {
     display: flex;
     flex-direction: column;
-    gap: 2rem;
-    align-items: flex-start;
+    gap: 2.25rem;
 }
 
-@media (min-width: 900px) {
-    .download-band {
-        flex-direction: row;
-        justify-content: space-between;
-        align-items: center;
-    }
+.memb-block h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.7rem, 2.8vw, 2.15rem);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--text-primary);
+    margin-bottom: 0.95rem;
 }
 
-.download-copy {
-    max-width: 54ch;
+.memb-block p {
+    font-size: 1.06rem;
+    line-height: 1.7;
+    color: var(--text-secondary);
+    max-width: 58ch;
+}
+
+.memb-block p + p {
+    margin-top: 0.95rem;
+}
+
+.memb-block strong {
+    color: var(--text-primary);
+    font-weight: 700;
+}
+
+.memb-list {
+    list-style: none;
     display: flex;
     flex-direction: column;
     gap: 0.85rem;
+    max-width: 56ch;
 }
 
-.download-copy p {
-    font-size: 1.05rem;
-    line-height: 1.7;
-    color: var(--text-secondary);
-}
-
-.membership-fee {
-    font-family: var(--font-display);
-    font-size: 1.25rem !important;
-    font-weight: 500;
-    color: var(--page-accent) !important;
-}
-
-.download-action {
-    flex-shrink: 0;
-}
-
-.btn-pdf {
-    border-color: var(--pdf-ink);
-    color: var(--pdf-ink);
-    background-color: var(--surface-paper);
-}
-
-.btn-pdf:hover {
-    background-color: var(--pdf-ink);
-    border-color: var(--pdf-ink);
-    color: #FAF7F2;
-}
-
-/* Instructions Section */
-.instructions-note {
-    margin-top: 1rem;
-    font-size: 1rem;
+.memb-list li {
+    position: relative;
+    padding-left: 1.5rem;
+    font-size: 1.04rem;
     line-height: 1.65;
     color: var(--text-secondary);
-    max-width: 36ch;
 }
 
-.instructions-frame {
-    background-color: var(--surface-paper);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-md);
-    padding: clamp(1rem, 2.5vw, 1.75rem);
+.memb-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.68em;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background-color: #c2258a;
 }
 
-.instructions-image {
+.memb-list strong {
+    color: var(--text-primary);
+    font-weight: 700;
+}
+
+.memb-download-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+    padding-top: 0.35rem;
+}
+
+.memb-pdf-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    padding: 0.98rem 1.9rem;
+    border-radius: var(--radius-pill);
+    background-color: #c2258a;
+    border: 2.5px solid #ffffff;
+    color: #ffffff;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    box-shadow: 0 6px 16px rgba(194, 37, 138, 0.28);
+    transition:
+        transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
+        box-shadow 0.22s ease,
+        background-color 0.2s ease;
+}
+
+.memb-pdf-btn:hover {
+    background-color: #a61d76;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(194, 37, 138, 0.34);
+    color: #ffffff;
+}
+
+.memb-pdf-btn:focus-visible {
+    outline: 3px solid #c2258a;
+    outline-offset: 3px;
+}
+
+.memb-pdf-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #961a6b;
+    padding-bottom: 2px;
+    border-bottom: 1.5px solid rgba(150, 26, 107, 0.45);
+    transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.memb-pdf-secondary:hover {
+    color: #771254;
+    border-bottom-color: #771254;
+}
+
+/* --- Right Column: Instructions Image --- */
+.memb-visual {
+    width: 100%;
+}
+
+@media (min-width: 920px) {
+    .memb-visual {
+        position: sticky;
+        top: 6.25rem;
+    }
+}
+
+.memb-image-frame {
+    background-color: #ffffff;
+    border: 3px solid #ffffff;
+    border-radius: 20px;
+    padding: 0.85rem;
+    box-shadow: 0 10px 28px rgba(28, 28, 26, 0.12);
+}
+
+.memb-image-link {
+    display: block;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(28, 28, 26, 0.08);
+    transition: opacity 0.2s ease;
+}
+
+.memb-image-link:hover {
+    opacity: 0.94;
+}
+
+.memb-image {
     width: 100%;
     height: auto;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--border-subtle);
+    display: block;
+}
+
+.memb-caption {
+    margin-top: 0.75rem;
+    padding: 0 0.25rem 0.15rem;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+.memb-caption-link {
+    color: #961a6b;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 2px;
 }

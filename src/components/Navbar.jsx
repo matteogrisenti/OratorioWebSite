@@ -5,9 +5,9 @@ import './Navbar.css'
 
 const NAV_ITEMS = [
     { to: '/', label: 'Home', variant: 'home', end: true },
-    { to: '/prenota-sale', label: 'Prenota Sale', variant: 'booking' },
     { to: '/sorveglianza', label: 'Sorveglianza', variant: 'surveillance' },
     { to: '/tesseramento', label: 'Tesseramento', variant: 'membership' },
+    { to: '/prenota-sale', label: 'Sale', variant: 'booking' },
     { to: '/contatti', label: 'Contatti', variant: 'contact' },
 ]
 
@@ -21,9 +21,9 @@ const Navbar = () => {
             <div className="navbar-container">
                 <Link to="/" className="navbar-logo" onClick={closeMenu}>
                     <span className="logo-badge">
-                        <img src="/images/logo.png" alt="Oratorio del Bondone" className="logo-img" />
+                        <img src="/images/logo.png" alt="Noi Oratorio del Bondone" className="logo-img" />
                     </span>
-                    <span className="logo-title">Oratorio del Bondone</span>
+                    <span className="logo-title">Noi Oratorio del Bondone</span>
                 </Link>
 
                 <button
